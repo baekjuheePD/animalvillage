@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600">
+  <defs>
+    <style>
+      .fur { fill: #d4a373; }
+      .fur-shadow { fill: #aa8258; }
+      .light-fur { fill: #fae1dd; }
+      .apron { fill: #ff9ff3; }
+      .apron-shadow { fill: #f368e0; }
+      .outline { stroke: #4b3621; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .dark-fur { fill: #8d6e63; }
+    </style>
+  </defs>
+
+  <!-- Tail -->
+  <path class="fur" d="M100,500 Q50,550 20,520 Q60,450 120,480" />
+  <path class="outline" d="M100,500 Q50,550 20,520 Q60,450 120,480" />
+
+  <!-- Body -->
+  <ellipse cx="250" cy="420" rx="130" ry="140" class="fur" />
+  
+  <!-- Apron -->
+  <path class="apron" d="M180,400 Q250,400 320,400 L330,550 L170,550 Z" />
+  <path class="apron-shadow" d="M320,400 L330,550 L300,550 L290,400 Z" opacity="0.4" />
+  <path class="outline" d="M180,400 Q250,400 320,400 L330,550 L170,550 Z" />
+  
+  <!-- Apron Heart -->
+  <path d="M250,450 L230,430 Q220,420 230,410 Q240,400 250,420 Q260,400 270,410 Q280,420 270,430 Z" fill="#fff" />
+
+  <!-- Joey in Pouch -->
+  <ellipse cx="250" cy="380" rx="40" ry="45" class="dark-fur" />
+  <circle cx="235" cy="375" r="5" fill="#000" />
+  <circle cx="265" cy="375" r="5" fill="#000" />
+  <path class="outline" d="M235,390 Q250,400 265,390" stroke-width="3" />
+  
+  <!-- Arms (Mom) -->
+  <ellipse cx="140" cy="380" rx="30" ry="70" class="fur" transform="rotate(30 140 380)" />
+  <path class="outline" d="M160,340 Q120,360 130,420" />
+  
+  <ellipse cx="360" cy="380" rx="30" ry="70" class="fur" transform="rotate(-30 360 380)" />
+  <path class="outline" d="M340,340 Q380,360 370,420" />
+
+  <!-- HEAD -->
+  <!-- Ears -->
+  <path class="fur" d="M160,150 Q120,50 180,120" />
+  <path class="outline" d="M160,150 Q120,50 180,120" />
+  <path class="light-fur" d="M165,130 Q145,80 175,120" />
+
+  <path class="fur" d="M340,150 Q380,50 320,120" />
+  <path class="outline" d="M340,150 Q380,50 320,120" />
+  <path class="light-fur" d="M335,130 Q355,80 325,120" />
+
+  <!-- Face Shape -->
+  <path class="fur" d="M170,150 Q250,120 330,150 Q360,200 330,280 Q250,320 170,280 Q140,200 170,150" />
+  <path class="outline" d="M170,150 Q250,120 330,150 Q360,200 330,280 Q250,320 170,280 Q140,200 170,150" />
+
+  <!-- Muzzle area -->
+  <ellipse cx="250" cy="240" rx="50" ry="40" class="light-fur" />
+  
+  <!-- Nose -->
+  <path d="M235,230 Q250,225 265,230 L260,250 L240,250 Z" class="outline" fill="#4e342e" stroke-width="0" />
+
+  <!-- Eyes -->
+  <ellipse cx="210" cy="200" rx="10" ry="15" fill="#000" />
+  <ellipse cx="290" cy="200" rx="10" ry="15" fill="#000" />
+  
+  <!-- Eyelashes -->
+  <path d="M195,190 Q210,180 225,190" class="outline" stroke-width="4" />
+  <path d="M275,190 Q290,180 305,190" class="outline" stroke-width="4" />
+  
+  <!-- Mouth -->
+  <path d="M250,250 L250,260" class="outline" stroke-width="3" />
+  <path d="M240,260 Q250,270 260,260" class="outline" stroke-width="3" />
+
+  <!-- Blush -->
+  <ellipse cx="180" cy="240" rx="15" ry="10" fill="#ffcccb" opacity="0.6" />
+  <ellipse cx="320" cy="240" rx="15" ry="10" fill="#ffcccb" opacity="0.6" />
+
+</svg>

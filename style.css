@@ -1,0 +1,805 @@
+/* Global Reset & Base Styles */
+:root {
+    --ac-green: #78b159;
+    --ac-cream: #fbf8f1;
+    --ac-brown: #795548;
+    --ac-blue: #55acee;
+    --ac-yellow: #f4d03f;
+    --text-color: #5d4037;
+    --dialogue-bg: #fff;
+    --font-main: 'Gowun Dodum', sans-serif;
+    /* Readable & Cute */
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Jua&family=Gowun+Dodum&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    background-color: var(--ac-cream);
+    color: var(--text-color);
+    overflow-x: hidden;
+    /* Animal Crossing Grass Pattern Effect */
+    background-image:
+        radial-gradient(circle, #e6f0e0 20%, transparent 20%),
+        radial-gradient(circle, #e6f0e0 20%, transparent 20%);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+}
+
+/* ==================
+   Landing Page Styles
+   ================== */
+
+#landing-page {
+    width: 100%;
+    min-height: 100vh;
+    animation: fadeIn 1s ease-out;
+}
+
+/* Hero Section */
+#hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url('assets/backgrounds/bg_village_temple.png') no-repeat center center/cover;
+}
+
+/* Overlay to soften background for text */
+#hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    z-index: 1;
+}
+
+.hero-content {
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 40px 60px;
+    border-radius: 40px;
+    box-shadow: 0 10px 0 rgba(0, 0, 0, 0.1);
+    border: 5px solid var(--ac-green);
+    transform: rotate(-2deg);
+    /* Jaunty angle */
+}
+
+.glow-text {
+    font-family: 'Jua', sans-serif;
+    font-size: 5rem;
+    color: var(--ac-green);
+    text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    color: var(--ac-brown);
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+.cta-btn {
+    padding: 15px 50px;
+    font-size: 2.2rem;
+    background: var(--ac-yellow);
+    color: var(--ac-brown);
+    border: 4px solid #fff;
+    border-radius: 50px;
+    font-family: 'Jua', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.cta-btn:hover {
+    transform: scale(1.1) rotate(2deg);
+    background: #ffe066;
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 30px;
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    animation: bounce 2s infinite;
+    z-index: 2;
+}
+
+/* Story Section - "Bulletin Board" Style */
+#story-section {
+    padding: 80px 20px;
+    background: var(--ac-green);
+    /* Board background */
+    text-align: center;
+    position: relative;
+    border-top: 10px solid #5d8c43;
+    border-bottom: 10px solid #5d8c43;
+}
+
+#story-section h2 {
+    font-family: 'Jua', sans-serif;
+    font-size: 3.5rem;
+    color: #fff;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+    /* Icon or decoration could go here */
+}
+
+.story-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fbf8f1;
+    /* Paper color */
+    padding: 50px;
+    border-radius: 10px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+    transform: rotate(1deg);
+    position: relative;
+}
+
+/* Pin Graphic */
+.story-container::before {
+    content: '📌';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem;
+}
+
+.story-block {
+    margin-bottom: 40px;
+    border-bottom: 2px dashed #ddd;
+    padding-bottom: 30px;
+}
+
+.story-block:last-child {
+    border-bottom: none;
+}
+
+.story-block h3 {
+    font-size: 2.2rem;
+    color: var(--ac-green);
+    margin-bottom: 15px;
+}
+
+.story-block p {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--ac-brown);
+}
+
+.story-divider {
+    display: none;
+    /* Hidden for this style */
+}
+
+/* Character Section - "Passport" Style */
+#character-section {
+    padding: 80px 20px;
+    background: var(--ac-blue);
+    /* Sky blue format */
+    text-align: center;
+    background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.1) 75%, transparent 75%, transparent);
+    background-size: 40px 40px;
+}
+
+#character-section h2 {
+    font-family: 'Jua', sans-serif;
+    font-size: 3.5rem;
+    color: #fff;
+    margin-bottom: 60px;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.char-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.char-card {
+    background: #fff;
+    width: 280px;
+    border-radius: 30px;
+    padding: 15px;
+    box-shadow: 0 10px 0 rgba(0, 0, 0, 0.1);
+    border: 4px solid #eee;
+    transition: transform 0.3s;
+    position: relative;
+}
+
+.char-card:hover {
+    transform: translateY(-10px) rotate(-2deg);
+}
+
+/* Passport Photo Area */
+.char-img-container {
+    height: 250px;
+    background: #a8dadc;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    border: 3px solid #fff;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.char-img-container img {
+    height: 90%;
+    transition: transform 0.3s;
+    filter: drop-shadow(2px 2px 0 rgba(255, 255, 255, 0.5));
+}
+
+.char-emoji {
+    font-size: 8rem;
+    align-self: center;
+    filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.1));
+    transition: transform 0.3s;
+}
+
+.char-card:hover .char-emoji {
+    transform: scale(1.2);
+}
+
+.placeholder-panda {
+    background: #e0e0e0;
+    /* Grey for Panda */
+}
+
+.placeholder-kangaroo {
+    background: #ffcc80;
+    /* Orange for Kangaroo */
+}
+
+.char-card h3 {
+    font-family: 'Jua', sans-serif;
+    font-size: 2rem;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.char-card .role {
+    display: inline-block;
+    background: var(--ac-yellow);
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    color: var(--ac-brown);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.char-card .desc {
+    color: #777;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+/* Footer */
+footer {
+    padding: 40px;
+    background: var(--ac-brown);
+    text-align: center;
+    color: #e6dec5;
+}
+
+
+/* ==================
+   Game Interface Styles (AC Theme)
+   ================== */
+
+#game-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Start centered */
+    width: 1280px;
+    height: 720px;
+    background-color: #000;
+    box-shadow: 0 0 0 10px #fff, 0 0 50px rgba(0, 0, 0, 0.5);
+    /* White border bezel */
+    border-radius: 20px;
+    /* Switch bezel */
+    overflow: hidden;
+    z-index: 100;
+}
+
+#game-container.hidden {
+    display: none;
+}
+
+/* Layers */
+#background-layer,
+#character-layer,
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#background-layer {
+    z-index: 1;
+    background-size: cover;
+    background-position: center;
+}
+
+#character-layer {
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+.character-sprite {
+    max-height: 85%;
+    /* Slightly larger */
+    transition: opacity 0.3s, transform 0.3s;
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.2));
+}
+
+#ui-layer {
+    z-index: 10;
+    pointer-events: none;
+}
+
+#ui-layer>* {
+    pointer-events: auto;
+}
+
+/* Dialogue Box - AC Style */
+#dialogue-box {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 200px;
+    background: rgba(255, 255, 240, 0.95);
+    /* Creamy white */
+    border-radius: 30px;
+    border: none;
+    padding: 30px 40px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 0 rgba(0, 0, 0, 0.1);
+    /* 3D bottom edge */
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Pattern on dialogue box */
+#dialogue-box::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px dashed #e0d0b0;
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+#dialogue-box.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#speaker-name {
+    position: absolute;
+    top: -25px;
+    left: 40px;
+    font-family: 'Jua', sans-serif;
+    font-size: 1.8rem;
+    color: #fff;
+    background: var(--ac-green);
+    /* Pill color */
+    padding: 10px 30px;
+    border-radius: 30px;
+    border: 3px solid #fff;
+    transform: rotate(-3deg);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#dialogue-text {
+    font-size: 1.6rem;
+    line-height: 1.5;
+    color: #5d4037;
+    margin-top: 10px;
+    white-space: pre-wrap;
+    text-shadow: 1px 1px 0 #fff;
+}
+
+#next-indicator {
+    position: absolute;
+    bottom: 20px;
+    right: 40px;
+    font-size: 2rem;
+    color: var(--ac-green);
+    animation: bounce 1s infinite;
+}
+
+/* Choice Overlay */
+#choice-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 15;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+#choice-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#choice-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 50%;
+}
+
+.choice-btn {
+    background: var(--ac-cream);
+    border: 4px solid #fff;
+    padding: 20px;
+    border-radius: 40px;
+    font-family: 'Jua', sans-serif;
+    font-size: 1.8rem;
+    color: var(--ac-brown);
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+}
+
+.choice-btn:hover {
+    background: var(--ac-blue);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* Transition Overlay */
+#transition-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    /* Or Nook leaf transition? Keep simple for now */
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+}
+
+#transition-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ====================
+   New Section Styles 
+   ==================== */
+
+.ac-section {
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    border-bottom: 5px dashed rgba(0, 0, 0, 0.05);
+}
+
+.ac-section.alt-bg {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.ac-section h2 {
+    font-family: 'Jua', sans-serif;
+    font-size: 3rem;
+    color: var(--ac-green);
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 0 #fff;
+    background: #fff;
+    padding: 10px 30px;
+    border-radius: 50px;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.1);
+    transform: rotate(-1deg);
+    display: inline-block;
+}
+
+.content-card {
+    background: #fff;
+    max-width: 900px;
+    width: 100%;
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 10px 0 rgba(0, 0, 0, 0.05);
+    border: 10px solid #fff;
+    position: relative;
+    text-align: center;
+}
+
+.paper-texture {
+    background-image: linear-gradient(#f1f1f1 1px, transparent 1px), linear-gradient(90deg, #f1f1f1 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-color: #fff;
+}
+
+.section-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.1));
+}
+
+.text-block p {
+    font-size: 1.5rem;
+    /* Larger text */
+    line-height: 1.9;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.highlight-box {
+    background: var(--ac-yellow);
+    padding: 20px;
+    border-radius: 20px;
+    margin: 30px 0;
+    font-weight: bold;
+    color: var(--text-color);
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.1);
+    transform: rotate(1deg);
+}
+
+/* Incident Section */
+.row-layout {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    text-align: left;
+}
+
+.img-col {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.story-img {
+    width: 200px;
+    filter: drop-shadow(5px 5px 0 rgba(0, 0, 0, 0.1));
+}
+
+.text-col {
+    flex: 2;
+}
+
+.dialogue-bubble {
+    background: var(--ac-blue);
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 20px;
+    border-bottom-left-radius: 0;
+    margin: 20px 0;
+    font-size: 1.3rem;
+}
+
+.clue-card {
+    background: #5d4037;
+    color: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 30px;
+    border: 4px dashed #9e7f72;
+}
+
+.clue-card h3 {
+    color: var(--ac-yellow);
+    margin-bottom: 10px;
+}
+
+/* Feature List */
+.feature-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin: 30px auto;
+    max-width: 500px;
+}
+
+.feature-list li {
+    font-size: 1.5rem;
+    padding: 15px;
+    border-bottom: 2px solid #eee;
+}
+
+.message-box {
+    background: #ffecb3;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 40px;
+    box-shadow: inset 0 0 20px rgba(255, 152, 0, 0.2);
+}
+
+/* Next Quest / Teaser */
+.pattern-bg {
+    background-color: var(--ac-green);
+    background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0, rgba(255, 255, 255, 0.1) 20px, transparent 20px, transparent 40px);
+    color: #fff;
+}
+
+.teaser-content {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 60px;
+    border-radius: 40px;
+    backdrop-filter: blur(5px);
+}
+
+.question {
+    font-size: 2rem;
+    margin: 30px 0;
+    line-height: 1.4;
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .row-layout {
+        flex-direction: column;
+    }
+}
+
+/* ====================
+   Game Effects & Polish
+   ==================== */
+
+/* Baedari Character Style */
+.baedari-container {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    border: 8px solid #fff;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    background: #a8dadc;
+}
+
+.baedari-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.1);
+    /* Zoom slightly */
+}
+
+/* Floating Animation */
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(2deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+.floating-anim {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Bouncing Badge Effect */
+@keyframes bounce-badge {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.section-icon {
+    animation: bounce-badge 2s infinite;
+}
+
+/* Scroll Reveal Animation */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Leaf Falling Background Effect */
+.leaf {
+    position: fixed;
+    top: -20px;
+    width: 40px;
+    height: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238bc34a'%3E%3Cpath d='M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) translateX(50px) rotate(360deg);
+        opacity: 0;
+    }
+}

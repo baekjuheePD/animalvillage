@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600">
+  <defs>
+    <style>
+      .skin { fill: #fff; }
+      .fur-black { fill: #2d3436; }
+      .fur-shadow { fill: #1e272e; }
+      .suit-main { fill: #2c3e50; }
+      .suit-shadow { fill: #1a252f; }
+      .shirt { fill: #ecf0f1; }
+      .gold { fill: #f1c40f; stroke: #d35400; stroke-width: 2; }
+      .tie { fill: #c0392b; }
+      .outline { stroke: #000; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .money-bag { fill: #27ae60; }
+    </style>
+  </defs>
+
+  <!-- Money Bag (Behind) -->
+  <g transform="translate(320, 350) rotate(10)">
+    <path class="money-bag" d="M0,0 Q-30,80 10,100 L90,100 Q130,80 100,0 Q50,-30 0,0" />
+    <path class="outline" d="M0,0 Q-30,80 10,100 L90,100 Q130,80 100,0 Q50,-30 0,0" />
+    <text x="35" y="70" font-family="sans-serif" font-weight="bold" font-size="40" fill="#f1c40f">$</text>
+  </g>
+
+  <!-- Body -->
+  <path class="suit-main" d="M100,350 Q80,550 150,580 L350,580 Q420,550 400,350" />
+  <path class="suit-shadow" d="M100,350 Q80,550 150,580 L200,580 L200,350 Z" opacity="0.3" /> <!-- Shadow side -->
+  <path class="outline" d="M100,350 Q80,550 150,580 L350,580 Q420,550 400,350" />
+
+  <!-- Shirt & Tie -->
+  <path class="shirt" d="M180,300 L250,450 L320,300 Z" />
+  <path class="outline" d="M180,300 L250,450 L320,300" />
+  <path class="tie" d="M250,320 L220,310 L250,420 L280,310 Z" />
+  <circle cx="250" cy="310" r="15" class="gold" />
+
+  <!-- Arms -->
+  <path class="fur-black" d="M80,350 Q40,350 50,450 Q60,500 100,480" /> <!-- Left Arm -->
+  <path class="outline" d="M80,350 Q40,350 50,450 Q60,500 100,480" />
+  
+  <path class="fur-black" d="M420,350 Q460,350 450,450 Q440,500 400,480" /> <!-- Right Arm -->
+  <path class="outline" d="M420,350 Q460,350 450,450 Q440,500 400,480" />
+
+  <!-- HEAD -->
+  <!-- Ears -->
+  <circle cx="120" cy="150" r="50" class="fur-black" />
+  <circle cx="380" cy="150" r="50" class="fur-black" />
+  
+  <!-- Face Base -->
+  <ellipse cx="250" cy="250" rx="160" ry="140" class="skin" />
+  <path class="outline" d="M380,180 Q430,250 380,330 Q250,380 120,330 Q70,250 120,180 Q250,120 380,180" />
+
+  <!-- Eye Patches -->
+  <ellipse cx="180" cy="240" rx="50" ry="40" class="fur-black" transform="rotate(-20 180 240)" />
+  <ellipse cx="320" cy="240" rx="50" ry="40" class="fur-black" transform="rotate(20 320 240)" />
+
+  <!-- Eyes -->
+  <circle cx="190" cy="235" r="10" fill="#fff" />
+  <circle cx="310" cy="235" r="10" fill="#fff" />
+
+  <!-- Nose -->
+  <path d="M235,280 Q250,270 265,280 Q250,300 235,280" class="fur-black" />
+
+  <!-- Mouth -->
+  <path d="M230,310 Q250,330 270,310" class="outline" stroke-width="5" />
+
+  <!-- Monocle -->
+  <circle cx="310" cy="235" r="25" fill="rgba(200,240,255,0.4)" stroke="#f1c40f" stroke-width="3" />
+  <path d="M335,235 L380,300" stroke="#f1c40f" stroke-width="2" />
+
+  <!-- Sparkles -->
+  <path d="M400,100 L410,120 L430,120 L415,135 L420,155 L400,140 L380,155 L385,135 L370,120 L390,120 Z" class="gold" />
+
+</svg>
